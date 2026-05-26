@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Starbeans Coffee</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --sb-green: #00704A;
+            --sb-dark-green: #1e3932;
+            --sb-light-green: #d4e9e2;
+            --sb-black: #1a1a1a;
+            --sb-white: #ffffff;
+            --sb-gray: #f2f0eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--sb-gray);
+            color: var(--sb-black);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--sb-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            color: var(--sb-green) !important;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: var(--sb-black) !important;
+            font-weight: 600;
+            margin: 0 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--sb-green) !important;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: var(--sb-light-green);
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            color: var(--sb-dark-green);
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            color: var(--sb-dark-green);
+        }
+
+        .btn-green {
+            background: var(--sb-green);
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 1px solid var(--sb-green);
+        }
+
+        .btn-green:hover {
+            background: var(--sb-dark-green);
+            border-color: var(--sb-dark-green);
+            color: white;
+        }
+        
+        .btn-outline-green {
+            background: transparent;
+            color: var(--sb-green);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 1px solid var(--sb-green);
+        }
+        
+        .btn-outline-green:hover {
+            background: rgba(0, 112, 74, 0.1);
+            color: var(--sb-green);
+        }
+
+        /* SECTION PADDING */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* MENU SECTION */
+        .menu-section {
+            background: var(--sb-white);
+        }
+        
+        .category-header {
+            border-bottom: 2px solid var(--sb-gray);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--sb-dark-green);
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+
+        .menu-card {
+            background: var(--sb-white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid var(--sb-gray);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .menu-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            background: var(--sb-light-green);
+        }
+
+        .menu-details {
+            flex-grow: 1;
+        }
+
+        .menu-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--sb-black);
+            margin-bottom: 5px;
+        }
+        
+        .menu-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .menu-price {
+            font-size: 1.1rem;
+            color: var(--sb-dark-green);
+            font-weight: 600;
+        }
+        
+        .add-to-cart-btn {
+            background: var(--sb-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: var(--sb-dark-green);
+        }
+
+        /* CART DRAWER */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--sb-white);
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            z-index: 1050;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-drawer.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 20px;
+            background: var(--sb-dark-green);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-items {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--sb-gray);
+            margin-bottom: 15px;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .cart-item-price {
+            color: var(--sb-green);
+            font-weight: 600;
+        }
+        
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--sb-gray);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--sb-black);
+            color: white;
+            padding: 50px 0 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand brand-font" href="/">Starbeans</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-green me-3" onclick="toggleCart()">
+                        <i class="bi bi-bag"></i> <span id="cart-count">0</span>
+                    </button>
+                    <a sec:authorize="isAnonymous()" href="/login" class="btn-green">Sign In</a>
+                    <a sec:authorize="isAuthenticated()" href="/admin" class="btn-green">Admin</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" style="margin-top: 70px;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-text">
+                    <h1>It's not just Coffee.<br>It's Starbeans.</h1>
+                    <p>Discover our new seasonal blends, crafted for the perfect autumn morning.</p>
+                    <a href="#menu" class="btn-green me-3">Order Now</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <!-- A simple placeholder for hero image if needed, or leave blank -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="section-padding menu-section">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar Categories (Optional for future, but good for structure) -->
+                <div class="col-lg-3 d-none d-lg-block">
+                    <h4 class="mb-4 font-weight-bold" style="color: var(--sb-dark-green)">Drinks</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark fw-bold">Hot Coffees</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Cold Coffees</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Frappuccino</a></li>
+                    </ul>
+                    <h4 class="mt-5 mb-4 font-weight-bold" style="color: var(--sb-dark-green)">Food</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Hot Breakfast</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Bakery</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Menu Items -->
+                <div class="col-lg-9">
+                    
+                    <div th:if="${#maps.isEmpty(menusByCategory)}" class="text-center py-5">
+                        <p class="text-muted">Menu is currently being updated. Please check back later.</p>
+                    </div>
+
+                    <!-- Iterate through categories map -->
+                    <div th:each="entry : ${menusByCategory}" class="mb-5">
+                        <h2 class="category-header" th:text="${entry.key}">Category Name</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6" th:each="menu : ${entry.value}">
+                                <div class="menu-card">
+                                    <img th:src="${menu.imageUrl != null and !menu.imageUrl.isEmpty() ? menu.imageUrl : 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80'}" alt="Item" class="menu-img">
+                                    <div class="menu-details">
+                                        <div class="menu-name" th:text="${menu.menuName}">Drink Name</div>
+                                        <div class="menu-desc" th:text="${menu.description}">A delicious blend of espresso and milk.</div>
+                                        <div class="menu-price" th:text="'₹ ' + ${menu.menuPrice}">₹ 250</div>
+                                    </div>
+                                    <button class="add-to-cart-btn" th:attr="onclick=|openCustomizationModal('${menu.id}', '${menu.menuName}', ${menu.menuPrice})|">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART DRAWER -->
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h4 class="mb-0">Your Order</h4>
+            <button class="btn-close btn-close-white" onclick="toggleCart()"></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Items injected by JS -->
+            <p class="text-center text-muted mt-5">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cartTotal">₹ 0.00</span>
+            </div>
+            <button class="btn-green w-100" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- CUSTOMIZATION MODAL -->
+    <div class="modal fade" id="customizationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="customizationTitle">Customize Drink</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="mb-3">Size Options</h6>
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="form-check flex-fill border rounded p-3 text-center">
+                            <input class="form-check-input float-none mx-auto d-block mb-2" type="radio" name="drinkSize" id="sizeTall" value="0" checked>
+                            <label class="form-check-label d-block" for="sizeTall">
+                                <strong>Tall</strong><br><small>Standard</small>
+                            </label>
+                        </div>
+                        <div class="form-check flex-fill border rounded p-3 text-center">
+                            <input class="form-check-input float-none mx-auto d-block mb-2" type="radio" name="drinkSize" id="sizeGrande" value="50">
+                            <label class="form-check-label d-block" for="sizeGrande">
+                                <strong>Grande</strong><br><small>+₹ 50</small>
+                            </label>
+                        </div>
+                        <div class="form-check flex-fill border rounded p-3 text-center">
+                            <input class="form-check-input float-none mx-auto d-block mb-2" type="radio" name="drinkSize" id="sizeVenti" value="100">
+                            <label class="form-check-label d-block" for="sizeVenti">
+                                <strong>Venti</strong><br><small>+₹ 100</small>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <h6 class="mb-3">Milk Options</h6>
+                    <select class="form-select mb-4" id="milkOption">
+                        <option value="Standard">Standard Milk</option>
+                        <option value="Oat">Oat Milk (+₹ 40)</option>
+                        <option value="Almond">Almond Milk (+₹ 40)</option>
+                        <option value="Soy">Soy Milk (+₹ 30)</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-green" id="confirmAddToCartBtn">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-4">About Us</h5>
+                    <p class="text-muted">Our heritage<br>Our company</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-4">Customer Service</h5>
+                    <p class="text-muted">Contact Us<br>Store Locator</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <p class="text-muted">Privacy Policy<br>Terms of Use</p>
+                </div>
+            </div>
+            <div class="border-top pt-4 mt-4 text-center" style="border-color: rgba(255,255,255,0.1) !important;">
+                <p class="text-muted mb-0">&copy; 2026 Starbeans Coffee Company. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for cart -->
+    <div id="cartOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1040;" onclick="toggleCart()"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Cart State
+        let cart = JSON.parse(localStorage.getItem('starbeans_cart')) || [];
+        let currentItemContext = null;
+        const customizationModal = new bootstrap.Modal(document.getElementById('customizationModal'));
+
+        function openCustomizationModal(id, name, basePrice) {
+            currentItemContext = { id, name, basePrice: parseFloat(basePrice) };
+            document.getElementById('customizationTitle').innerText = `Customize ${name}`;
+            
+            // Reset modal inputs
+            document.getElementById('sizeTall').checked = true;
+            document.getElementById('milkOption').value = 'Standard';
+            
+            customizationModal.show();
+        }
+        
+        document.getElementById('confirmAddToCartBtn').addEventListener('click', () => {
+            if(!currentItemContext) return;
+            
+            // Get selected size
+            const sizeRadio = document.querySelector('input[name="drinkSize"]:checked');
+            const sizeName = sizeRadio.id.replace('size', '');
+            const sizePrice = parseFloat(sizeRadio.value);
+            
+            // Get selected milk
+            const milkSelect = document.getElementById('milkOption');
+            const milkName = milkSelect.value;
+            let milkPrice = 0;
+            if(milkName === 'Oat' || milkName === 'Almond') milkPrice = 40;
+            if(milkName === 'Soy') milkPrice = 30;
+            
+            const finalPrice = currentItemContext.basePrice + sizePrice + milkPrice;
+            let finalName = currentItemContext.name;
+            if(sizeName !== 'Tall' || milkName !== 'Standard') {
+                finalName += ` (${sizeName}, ${milkName})`;
+            }
+            
+            // Create a unique ID based on customization
+            const uniqueId = `${currentItemContext.id}_${sizeName}_${milkName}`;
+            
+            addToCart(uniqueId, finalName, finalPrice);
+            customizationModal.hide();
+        });
+
+        function saveCart() {
+            localStorage.setItem('starbeans_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price: parseFloat(price), quantity: 1 });
+            }
+            saveCart();
+            
+            // Auto open cart
+            if(!document.getElementById('cartDrawer').classList.contains('open')){
+                toggleCart();
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if (drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                overlay.style.display = 'none';
+            } else {
+                drawer.classList.add('open');
+                overlay.style.display = 'block';
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalEl = document.getElementById('cartTotal');
+            const countEl = document.getElementById('cart-count');
+            
+            let total = 0;
+            let count = 0;
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted mt-5">Your cart is empty.</p>';
+            } else {
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    count += item.quantity;
+                    
+                    container.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="text-muted small">Qty: ${item.quantity}</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="cart-item-price">₹ ${(item.price * item.quantity).toFixed(2)}</div>
+                                <button class="btn btn-sm text-danger p-0" onclick="removeFromCart('${item.id}')"><i class="bi bi-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            totalEl.innerText = `₹ ${total.toFixed(2)}`;
+            countEl.innerText = count;
+        }
+
+        function checkout() {
+            if(cart.length === 0){
+                alert("Your cart is empty!");
+                return;
+            }
+            
+            // Format for backend
+            const orderData = {
+                customerName: "Guest User", // Mock user for now
+                items: cart.map(item => ({
+                    itemName: item.name,
+                    price: item.price,
+                    quantity: item.quantity
+                }))
+            };
+
+            const checkoutBtn = document.querySelector('.cart-footer .btn-green');
+            checkoutBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+            checkoutBtn.disabled = true;
+
+            fetch('/api/checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(orderData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    cart = [];
+                    saveCart();
+                    window.location.href = '/checkout-success?id=' + data.orderId;
+                } else {
+                    alert('Checkout failed!');
+                    checkoutBtn.innerHTML = 'Checkout';
+                    checkoutBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Checkout failed!');
+                checkoutBtn.innerHTML = 'Checkout';
+                checkoutBtn.disabled = false;
+            });
+        }
+
+        // Initialize UI on load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartUI();
+        });
+    </script>
+</body>
+
+</html>

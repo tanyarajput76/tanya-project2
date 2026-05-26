@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Menu Item - Starbeans</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --sb-green: #00704A;
+            --sb-dark-green: #1e3932;
+            --sb-gray: #f2f0eb;
+            --sb-black: #1a1a1a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--sb-gray);
+            color: var(--sb-black);
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: var(--sb-dark-green);
+            padding: 30px 20px;
+            color: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h3 {
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .sidebar a i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eaeaea;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .form-card h2 {
+            font-weight: 800;
+            color: var(--sb-dark-green);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: #fdfdfd;
+        }
+        
+        .form-control:focus {
+            border-color: var(--sb-green);
+            box-shadow: 0 0 0 0.25rem rgba(0, 112, 74, 0.25);
+        }
+
+        .btn-green {
+            background: var(--sb-green);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .btn-green:hover {
+            background: var(--sb-dark-green);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Starbeans</h3>
+    <a href="/admin"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+    <a href="/add"><i class="bi bi-plus-square-fill"></i> Add Item</a>
+    <a href="/"><i class="bi bi-box-arrow-left"></i> Back to Site</a>
+    <form action="/logout" method="post" style="margin-top: 50px; padding: 0 10px;">
+        <button type="submit" class="btn btn-outline-light w-100 text-start border-0" style="font-weight: 600;"><i class="bi bi-box-arrow-right"></i> Logout</button>
+    </form>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <div class="form-card">
+        <h2>Edit Menu Item</h2>
+        
+        <form method="post" th:action="@{/formData}">
+            <input type="hidden" name="id" th:value="${menu.id}">
+            
+            <div class="mb-3">
+                <label class="form-label">Item Name</label>
+                <input type="text" class="form-control" name="menuName" th:value="${menu.menuName}" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-control" name="category" th:value="${menu.category}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Base Price (₹)</label>
+                    <input type="number" step="0.01" class="form-control" name="menuPrice" th:value="${menu.menuPrice}" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3" th:text="${menu.description}" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Image URL</label>
+                <input type="url" class="form-control" name="imageUrl" th:value="${menu.imageUrl}">
+            </div>
+
+            <button type="submit" class="btn-green">Update Item</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

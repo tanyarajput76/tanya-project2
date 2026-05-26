@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Starbeans</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --sb-green: #00704A;
+            --sb-dark-green: #1e3932;
+            --sb-gray: #f2f0eb;
+            --sb-black: #1a1a1a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--sb-gray);
+            color: var(--sb-black);
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: var(--sb-dark-green);
+            padding: 30px 20px;
+            color: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h3 {
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .sidebar a i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+        }
+
+        .main h2 {
+            font-weight: 800;
+            color: var(--sb-dark-green);
+            margin-bottom: 30px;
+        }
+
+        /* CARDS */
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eaeaea;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .dashboard-card h4 {
+            color: #777;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .dashboard-card .display-4 {
+            color: var(--sb-green);
+            font-weight: 800;
+        }
+
+        /* DATA TABLE */
+        .table-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eaeaea;
+            margin-top: 30px;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table th {
+            color: var(--sb-dark-green);
+            font-weight: 800;
+            border-top: none;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .btn-green {
+            background: var(--sb-green);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        
+        .btn-green:hover {
+            background: var(--sb-dark-green);
+            color: white;
+        }
+
+        .btn-sm-action {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .btn-edit {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-edit:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .btn-delete {
+            background: #fff0f0;
+            color: #dc3545;
+            border: 1px solid #ffdcdc;
+        }
+        
+        .btn-delete:hover {
+            background: #ffe0e0;
+            color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Starbeans</h3>
+    <a href="/admin" class="active"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+    <a href="/add"><i class="bi bi-plus-square-fill"></i> Add Item</a>
+    <a href="/"><i class="bi bi-box-arrow-left"></i> Back to Site</a>
+    <form action="/logout" method="post" style="margin-top: 50px; padding: 0 10px;">
+        <button type="submit" class="btn btn-outline-light w-100 text-start border-0" style="font-weight: 600;"><i class="bi bi-box-arrow-right"></i> Logout</button>
+    </form>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h2>Overview</h2>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h4>Total Menu Items</h4>
+                <div class="display-4" th:text="${#lists.size(menus)}">0</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h4>Customer Reviews</h4>
+                <div class="display-4" th:text="${#lists.size(reviews)}">0</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h4>Revenue</h4>
+                <div class="display-4">₹ --</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU TABLE -->
+    <div class="table-card">
+        <div class="table-header">
+            <h4 class="mb-0 fw-bold" style="color: var(--sb-dark-green)">Menu Management</h4>
+            <a href="/add" class="btn-green"><i class="bi bi-plus"></i> Add New Item</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="menu : ${menus}">
+                        <td th:text="${menu.id}"></td>
+                        <td class="fw-bold" th:text="${menu.menuName}"></td>
+                        <td><span class="badge bg-light text-dark border" th:text="${menu.category}"></span></td>
+                        <td th:text="'₹ ' + ${menu.menuPrice}"></td>
+                        <td>
+                            <a th:href="@{/admin/menu/edit/{id}(id=${menu.id})}" class="btn-sm-action btn-edit"><i class="bi bi-pencil"></i> Edit</a>
+                            <a th:href="@{/admin/menu/delete/{id}(id=${menu.id})}" class="btn-sm-action btn-delete"><i class="bi bi-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(menus)}">
+                        <td colspan="5" class="text-center text-muted py-4">No menu items found. Click 'Add New Item' to create one.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="table-card">
+        <h4 class="mb-4 fw-bold" style="color: var(--sb-dark-green)">Customer Reviews</h4>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer Name</th>
+                        <th>Rating</th>
+                        <th>Message</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="review : ${reviews}">
+                        <td th:text="${review.id}"></td>
+                        <td class="fw-bold" th:text="${review.name}"></td>
+                        <td>
+                            <span class="text-warning" th:each="i : ${#numbers.sequence(1, review.rating)}">★</span>
+                        </td>
+                        <td th:text="${review.comment}"></td>
+                        <td>
+                            <a th:href="@{/admin/review/delete/{id}(id=${review.id})}" class="btn-sm-action btn-delete"><i class="bi bi-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(reviews)}">
+                        <td colspan="5" class="text-center text-muted py-4">No reviews found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
